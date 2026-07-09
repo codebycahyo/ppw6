@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bandingkan Mobil — Drive Studio</title>
+  <meta name="description" content="Bandingkan spesifikasi teknis, harga, dimensi, dan konsumsi bahan bakar mobil terpopuler di Indonesia secara berdampingan." />
+
+  <script>
+    (function () {
+      try {
+        var saved = JSON.parse(localStorage.getItem('ds:theme'));
+        if (saved === 'light') document.documentElement.dataset.theme = 'light';
+      } catch (e) { /* localStorage tidak tersedia */ }
+    })();
+  </script>
+
+  <link rel="stylesheet" href="icons/bootstrap-icons/bootstrap-icons.css" />
+  <link rel="stylesheet" href="css/main.css?v=5" />
+  <link rel="stylesheet" href="css/components.css?v=5" />
+  <link rel="stylesheet" href="css/animations.css?v=5" />
+  <link rel="stylesheet" href="css/pages.css?v=5" />
+  <link rel="stylesheet" href="css/responsive.css?v=5" />
+</head>
+<body data-page="compare">
+
+  <div class="loading-screen" id="loadingScreen">
+    <p class="loading-logo">DRIVE<span class="text-primary">STUDIO</span></p>
+    <div class="loading-bar">
+      <div class="loading-bar-fill" id="loadingBarFill"></div>
+    </div>
+  </div>
+
+  <header class="navbar" id="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="navbar-brand">Drive<span>Studio</span></a>
+
+      <nav class="navbar-links" aria-label="Navigasi Utama">
+        <a href="index.html">Beranda</a>
+        <a href="cars.html">Eksplorasi</a>
+        <a href="compare.html" class="is-active">Bandingkan</a>
+        <a href="configurator.html">Konfigurator</a>
+        <a href="about.html">Tentang Kami</a>
+      </nav>
+
+      <div class="navbar-actions">
+        <a href="cars.html?view=favorites" class="btn-icon icon-btn-badged" id="favoritesLink" aria-label="Mobil Favorit">
+          <i class="bi bi-heart"></i>
+          <span class="icon-btn-badge" id="favoritesCount" hidden>0</span>
+        </a>
+        <button type="button" class="btn-icon" id="themeToggle" aria-label="Ubah Tema Terang/Gelap">
+          <i class="bi bi-moon-stars" id="themeIcon"></i>
+        </button>
+        <button type="button" class="btn-icon navbar-toggle" id="navbarToggle" aria-label="Buka Menu" aria-expanded="false" aria-controls="navbarDrawer">
+          <i class="bi bi-list" id="navbarToggleIcon"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="navbar-drawer" id="navbarDrawer">
+    <a href="index.html">Beranda</a>
+    <a href="cars.html">Eksplorasi</a>
+    <a href="compare.html" class="is-active">Bandingkan</a>
+    <a href="configurator.html">Konfigurator</a>
+    <a href="about.html">Tentang Kami</a>
+  </div>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow reveal">Bandingkan Spesifikasi</p>
+        <h1 class="mt-2 reveal" style="font-size: var(--fs-h2);">Bandingkan mobil.</h1>
+        <p class="text-mid mt-3 reveal" style="max-width: 60ch;">
+          Pilih hingga tiga mobil untuk melihat perbedaan spesifikasinya secara langsung — angka terbaik pada setiap baris akan disorot.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 0;">
+      <div class="container">
+        <div class="toolbar reveal">
+          <select class="select" id="compareSlotA" aria-label="Slot perbandingan 1">
+            <option value="toyota-innova-zenix" selected>Innova Zenix Hybrid</option>
+            <option value="honda-brio">Honda Brio</option>
+            <option value="mitsubishi-pajero-sport">Pajero Sport</option>
+            <option value="byd-atto-3">BYD Atto 3</option>
+          </select>
+          <select class="select" id="compareSlotB" aria-label="Slot perbandingan 2">
+            <option value="toyota-innova-zenix">Innova Zenix Hybrid</option>
+            <option value="honda-brio" selected>Honda Brio</option>
+            <option value="mitsubishi-pajero-sport">Pajero Sport</option>
+            <option value="byd-atto-3">BYD Atto 3</option>
+          </select>
+          <select class="select" id="compareSlotC" aria-label="Slot perbandingan 3">
+            <option value="toyota-innova-zenix">Innova Zenix Hybrid</option>
+            <option value="honda-brio">Honda Brio</option>
+            <option value="mitsubishi-pajero-sport" selected>Pajero Sport</option>
+            <option value="byd-atto-3">BYD Atto 3</option>
+          </select>
+        </div>
+
+        <div class="compare-table-wrap mt-5 reveal">
+          <table class="compare-table" id="compareTable">
+            <thead>
+              <tr>
+                <th scope="col">Spesifikasi</th>
+                <th scope="col">Innova Zenix Hybrid</th>
+                <th scope="col">Honda Brio</th>
+                <th scope="col">Pajero Sport</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Konten akan dimuat secara dinamis via JavaScript -->
+            </tbody>
+          </table>
+        </div>
+
+        <p class="text-low fs-xs mt-3 reveal">Angka yang disorot kuning menandakan nilai terbaik di baris tersebut.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="navbar-brand">Drive<span>Studio</span></a>
+          <p class="mt-3">Desain mobil impian Anda — pengalaman konfigurasi 3D interaktif premium untuk pencinta otomotif Indonesia.</p>
+          <div class="social-links mt-4">
+            <a href="#" class="btn-icon" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+            <a href="#" class="btn-icon" aria-label="X (Twitter)"><i class="bi bi-twitter-x"></i></a>
+            <a href="#" class="btn-icon" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Eksplorasi</h4>
+          <nav class="footer-links">
+            <a href="cars.html">Eksplorasi Mobil</a>
+            <a href="compare.html">Bandingkan Mobil</a>
+            <a href="configurator.html">Konfigurator 3D</a>
+          </nav>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Perusahaan</h4>
+          <nav class="footer-links">
+            <a href="about.html">Tentang Kami</a>
+            <a href="index.html#brands">Merek</a>
+            <a href="index.html#news">Berita</a>
+            <a href="about.html#contact">Contact</a>
+          </nav>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Proyek</h4>
+          <nav class="footer-links">
+            <a href="about.html#tech">Teknologi</a>
+            <a href="about.html#roadmap">Alur Pengembangan</a>
+          </nav>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Drive Studio. Proyek Akhir Pemrograman Web.</p>
+        <p>Dibuat dengan HTML5, CSS3, Vanilla JavaScript &amp; Three.js</p>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { initNavbar } from './js/nav.js';
+    import { initTheme } from './js/theme.js';
+    import { initScrollReveal, initCounters, initLoadingScreen } from './js/utils.js';
+
+    initNavbar();
+    initTheme();
+    initScrollReveal();
+    initCounters();
+    initLoadingScreen();
+
+    /* ── Car spec data ─────────────────────────────────────────── */
+    const CAR_DATA = {
+      'toyota-innova-zenix': {
+        name: 'Innova Zenix Hybrid',
+        brand: 'Toyota',
+        price: 471600000,
+        engine: '2.0L M20A-FXS Dual VVT-i Hybrid',
+        power: 186,
+        torque: 187,
+        transmission: 'e-CVT',
+        bbmText: '21.0 km/L',
+        bbmVal: 21.0,
+        topSpeed: 175,
+        tangki: 52,
+        gc: 185,
+      },
+      'honda-brio': {
+        name: 'Honda Brio',
+        brand: 'Honda',
+        price: 191900000,
+        engine: '1.2L 4-Silinder i-VTEC',
+        power: 90,
+        torque: 110,
+        transmission: 'CVT',
+        bbmText: '16.5 km/L',
+        bbmVal: 16.5,
+        topSpeed: 160,
+        tangki: 35,
+        gc: 165,
+      },
+      'mitsubishi-pajero-sport': {
+        name: 'Pajero Sport',
+        brand: 'Mitsubishi',
+        price: 589600000,
+        engine: '2.4L MIVEC Turbo Diesel',
+        power: 181,
+        torque: 430,
+        transmission: '8-Speed Otomatis',
+        bbmText: '12.8 km/L',
+        bbmVal: 12.8,
+        topSpeed: 180,
+        tangki: 68,
+        gc: 218,
+      },
+      'byd-atto-3': {
+        name: 'BYD Atto 3',
+        brand: 'BYD',
+        price: 515000000,
+        engine: 'Motor Listrik Tunggal (EV)',
+        power: 204,
+        torque: 310,
+        transmission: '1-Speed Direct Drive',
+        bbmText: '6.2 km/kWh (Listrik)',
+        bbmVal: 30.0, // relative efficiency equivalent
+        topSpeed: 160,
+        tangki: 0,
+        gc: 175,
+      },
+    };
+
+    /* ── DOM references ────────────────────────────────────────── */
+    const slotA = document.getElementById('compareSlotA');
+    const slotB = document.getElementById('compareSlotB');
+    const slotC = document.getElementById('compareSlotC');
+    const table = document.getElementById('compareTable');
+
+    /* ── Helpers ────────────────────────────────────────────────── */
+    const fmt = {
+      price:    (v) => `Rp${v.toLocaleString('id-ID')}`,
+      power:    (v) => `${v} PS`,
+      torque:   (v) => `${v} Nm`,
+      topSpeed: (v) => `${v} km/jam`,
+      tangki:   (v) => v > 0 ? `${v} Liter` : 'N/A (Listrik)',
+      gc:       (v) => `${v} mm`,
+    };
+
+    /**
+     * Determine the index of the "best" value among an array of numbers.
+     * @param {'lowest'|'highest'} mode
+     */
+    function bestIndex(values, mode) {
+      // Exclude 0 or negative values for specific attributes (like tangki for electric cars)
+      const validValues = values.filter(v => v > 0);
+      if (validValues.length === 0) return -1;
+      
+      const target = mode === 'lowest' ? Math.min(...validValues) : Math.max(...validValues);
+      return values.indexOf(target);
+    }
+
+    /* ── Render ─────────────────────────────────────────────────── */
+    function renderTable() {
+      const ids  = [slotA.value, slotB.value, slotC.value];
+      const cars = ids.map((id) => CAR_DATA[id]);
+
+      /* thead */
+      table.querySelector('thead').innerHTML = `
+        <tr>
+          <th scope="col">Spesifikasi</th>
+          ${cars.map((c) => `<th scope="col">${c.name}</th>`).join('')}
+        </tr>`;
+
+      /* Row definitions: [label, key, formatter | null, bestMode | null] */
+      const rows = [
+        ['Harga OTR',         'price',    fmt.price,    'lowest'],
+        ['Mesin',             'engine',   null,         null],
+        ['Tenaga',            'power',    fmt.power,    'highest'],
+        ['Torsi',             'torque',   fmt.torque,   'highest'],
+        ['Transmisi',         'transmission', null,     null],
+        ['Konsumsi BBM',      'bbmText',  null,         null], // custom formatted text
+        ['Kecepatan Maksimum','topSpeed', fmt.topSpeed, 'highest'],
+        ['Kapasitas Tangki',  'tangki',   fmt.tangki,   'highest'],
+        ['Ground Clearance',  'gc',       fmt.gc,       'highest'],
+      ];
+
+      const tbodyHTML = rows.map(([label, key, formatter, mode]) => {
+        // Retrieve values for comparing
+        let values;
+        if (key === 'bbmText') {
+          values = cars.map((c) => c.bbmVal);
+          // Highlight best fuel economy (highest value)
+          mode = 'highest'; 
+        } else {
+          values = cars.map((c) => c[key]);
+        }
+        
+        const best = mode !== null ? bestIndex(values, mode) : -1;
+
+        const cells = cars.map((c, i) => {
+          const rawVal = c[key];
+          const text = formatter ? formatter(rawVal) : rawVal;
+          const isBestCell = (key === 'bbmText' && i === best) || (key !== 'bbmText' && i === best);
+          const cls = isBestCell ? ' class="is-best"' : '';
+          return `<td${cls}>${text}</td>`;
+        }).join('');
+
+        return `<tr><th scope="row">${label}</th>${cells}</tr>`;
+      }).join('');
+
+      table.querySelector('tbody').innerHTML = tbodyHTML;
+    }
+
+    /* ── Events ─────────────────────────────────────────────────── */
+    [slotA, slotB, slotC].forEach((sel) => sel.addEventListener('change', renderTable));
+
+    /* ── Initial render ─────────────────────────────────────────── */
+    renderTable();
+  </script>
+</body>
+</html>

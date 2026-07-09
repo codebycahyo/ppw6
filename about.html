@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tentang Kami — Drive Studio</title>
+  <meta name="description" content="Ketahui lebih lanjut tentang showroom digital Drive Studio, layanan kustomisasi 3D kami, serta hubungi tim konsultan kami." />
+
+  <script>
+    (function () {
+      try {
+        var saved = JSON.parse(localStorage.getItem('ds:theme'));
+        if (saved === 'light') document.documentElement.dataset.theme = 'light';
+      } catch (e) { /* localStorage tidak tersedia */ }
+    })();
+  </script>
+
+  <link rel="stylesheet" href="icons/bootstrap-icons/bootstrap-icons.css" />
+  <link rel="stylesheet" href="css/main.css?v=5" />
+  <link rel="stylesheet" href="css/components.css?v=5" />
+  <link rel="stylesheet" href="css/animations.css?v=5" />
+  <link rel="stylesheet" href="css/pages.css?v=5" />
+  <link rel="stylesheet" href="css/responsive.css?v=5" />
+</head>
+<body data-page="about">
+
+  <div class="loading-screen" id="loadingScreen">
+    <p class="loading-logo">DRIVE<span class="text-primary">STUDIO</span></p>
+    <div class="loading-bar">
+      <div class="loading-bar-fill" id="loadingBarFill"></div>
+    </div>
+  </div>
+
+  <header class="navbar" id="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="navbar-brand">Drive<span>Studio</span></a>
+
+      <nav class="navbar-links" aria-label="Navigasi Utama">
+        <a href="index.html">Beranda</a>
+        <a href="cars.html">Eksplorasi</a>
+        <a href="compare.html">Bandingkan</a>
+        <a href="configurator.html">Konfigurator</a>
+        <a href="about.html" class="is-active">Tentang Kami</a>
+      </nav>
+
+      <div class="navbar-actions">
+        <a href="cars.html?view=favorites" class="btn-icon icon-btn-badged" id="favoritesLink" aria-label="Mobil Favorit">
+          <i class="bi bi-heart"></i>
+          <span class="icon-btn-badge" id="favoritesCount" hidden>0</span>
+        </a>
+        <button type="button" class="btn-icon" id="themeToggle" aria-label="Ubah Tema Terang/Gelap">
+          <i class="bi bi-moon-stars" id="themeIcon"></i>
+        </button>
+        <button type="button" class="btn-icon navbar-toggle" id="navbarToggle" aria-label="Buka Menu" aria-expanded="false" aria-controls="navbarDrawer">
+          <i class="bi bi-list" id="navbarToggleIcon"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="navbar-drawer" id="navbarDrawer">
+    <a href="index.html">Beranda</a>
+    <a href="cars.html">Eksplorasi</a>
+    <a href="compare.html">Bandingkan</a>
+    <a href="configurator.html">Konfigurator</a>
+    <a href="about.html" class="is-active">Tentang Kami</a>
+  </div>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow reveal">Profil Showroom</p>
+        <h1 class="mt-2 reveal" style="font-size: var(--fs-h2);">Showroom Digital Interaktif Premium Pertama di Indonesia.</h1>
+        <p class="text-mid mt-3 reveal" style="max-width: 64ch;">
+          Drive Studio hadir sebagai showroom kendaraan digital revolusioner di Indonesia. Kami menghadirkan kustomisasi kendaraan secara real-time langsung dari peramban Anda, memberikan kebebasan penuh bagi para pencinta otomotif untuk merancang mobil impian mereka sebelum melakukan pemesanan resmi.
+        </p>
+      </div>
+    </section>
+
+    <!-- Services / Features -->
+    <section class="section" style="padding-top: 0;" id="tech">
+      <div class="container">
+        <p class="eyebrow reveal">Keunggulan Kami</p>
+        <h2 class="mt-2 reveal">Layanan showroom.</h2>
+
+        <div class="grid grid-4 mt-6 reveal-stagger">
+          <article class="card tech-card reveal">
+            <i class="bi bi-sliders"></i>
+            <h3 class="mt-3" style="font-size: 1.125rem;">Kustomisasi Real-Time</h3>
+            <p class="text-mid mt-2">Sesuaikan warna bodi, pilihan velg, dan persentase kegelapan kaca film secara instan lewat visualisasi 3D.</p>
+          </article>
+          <article class="card tech-card reveal">
+            <i class="bi bi-bar-chart"></i>
+            <h3 class="mt-3" style="font-size: 1.125rem;">Komparator Pintar</h3>
+            <p class="text-mid mt-2">Bandingkan spesifikasi teknis, harga OTR, dan dimensi kendaraan secara berdampingan dengan kalkulasi nilai terbaik otomatis.</p>
+          </article>
+          <article class="card tech-card reveal">
+            <i class="bi bi-image"></i>
+            <h3 class="mt-3" style="font-size: 1.125rem;">Latar Showroom</h3>
+            <p class="text-mid mt-2">Visualisasikan mobil Anda dalam berbagai latar ruang pameran, mulai dari studio gelap minimalis hingga garasi neon modern.</p>
+          </article>
+          <article class="card tech-card reveal">
+            <i class="bi bi-camera"></i>
+            <h3 class="mt-3" style="font-size: 1.125rem;">Ekspor Desain</h3>
+            <p class="text-mid mt-2">Simpan hasil kustomisasi 3D Anda dalam gambar resolusi tinggi (PNG) untuk referensi pemesanan unit fisik.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Team and Visi Misi -->
+    <section class="section" style="padding-top: 0;">
+      <div class="container">
+        <div class="grid grid-2 gap-5" style="align-items: start;">
+          <div class="reveal">
+            <p class="eyebrow">Mengenal Drive Studio</p>
+            <h2 class="mt-2">Visi &amp; Misi.</h2>
+            <div class="mt-5">
+              <h4 style="font-size: var(--fs-base); font-weight: 600; color: var(--secondary);">Visi Kami</h4>
+              <p class="text-mid mt-2" style="max-width: 50ch;">
+                Menjadi pelopor platform digitalisasi otomotif interaktif terbaik di Indonesia yang menghubungkan imajinasi konsumen secara langsung ke visualisasi produk fisik.
+              </p>
+            </div>
+            <div class="mt-4">
+              <h4 style="font-size: var(--fs-base); font-weight: 600; color: var(--secondary);">Misi Kami</h4>
+              <p class="text-mid mt-2" style="max-width: 50ch;">
+                Menyediakan akses informasi spesifikasi yang akurat, transparan, dan interaktif guna membantu masyarakat Indonesia memilih kendaraan impian yang paling sesuai dengan kebutuhan mereka.
+              </p>
+            </div>
+          </div>
+
+          <div class="reveal">
+            <p class="eyebrow">Profesionalisme</p>
+            <h2 class="mt-2">Tim konsultasi kami.</h2>
+            <div class="card mt-5">
+              <div class="card-body">
+                <h3 style="font-size: 1.25rem; color: var(--secondary);">Layanan Pelanggan Terpadu</h3>
+                <p class="text-mid mt-3">
+                  Drive Studio didukung oleh tim spesialis produk berpengalaman yang siap mendampingi Anda mulai dari tahap konsultasi spesifikasi unit, simulasi kredit OTR, hingga pengantaran mobil ke rumah Anda.
+                </p>
+                <div class="flex gap-2 mt-4" style="flex-wrap: wrap;">
+                  <span class="badge">Konsultan Otomotif</span>
+                  <span class="badge">Visual Desainer</span>
+                  <span class="badge">Dukungan 24/7</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Purchasing Journey Flow -->
+    <section class="section" style="padding-top: 0;" id="roadmap">
+      <div class="container">
+        <p class="eyebrow reveal">Alur Pemesanan</p>
+        <h2 class="mt-2 reveal">Proses pembelian unit.</h2>
+
+        <ol class="timeline mt-6 reveal-stagger">
+          <li class="timeline-item is-complete reveal">
+            <span class="timeline-marker"></span>
+            <h3 style="font-size: 1.125rem;">1. Pilih Kendaraan</h3>
+            <p class="text-mid mt-1">Telusuri katalog kendaraan terpopuler kami mulai dari tipe MPV keluarga, hatchback perkotaan, hingga mobil listrik masa depan.</p>
+          </li>
+          <li class="timeline-item is-complete reveal">
+            <span class="timeline-marker"></span>
+            <h3 style="font-size: 1.125rem;">2. Konfigurasi Desain</h3>
+            <p class="text-mid mt-1">Masuk ke modul konfigurator 3D untuk menyesuaikan kombinasi warna bodi, model velg, tingkat kegelapan kaca film, dan livery.</p>
+          </li>
+          <li class="timeline-item is-complete reveal">
+            <span class="timeline-marker"></span>
+            <h3 style="font-size: 1.125rem;">3. Bandingkan Fitur</h3>
+            <p class="text-mid mt-1">Gunakan pembanding spesifikasi untuk meninjau efisiensi bahan bakar, tenaga mesin, torsi, dan harga sebelum menetapkan pilihan.</p>
+          </li>
+          <li class="timeline-item reveal">
+            <span class="timeline-marker"></span>
+            <h3 style="font-size: 1.125rem;">4. Simpan &amp; Kirim Desain</h3>
+            <p class="text-mid mt-1">Unduh gambar hasil kustomisasi 3D Anda dan simpan unit ke daftar favorit di dalam peramban Anda.</p>
+          </li>
+          <li class="timeline-item reveal">
+            <span class="timeline-marker"></span>
+            <h3 style="font-size: 1.125rem;">5. Konsultasi OTR</h3>
+            <p class="text-mid mt-1">Isi formulir kontak kami di bawah untuk menjadwalkan uji berkendara (test drive) dan konsultasi harga OTR dengan perwakilan kami.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Video -->
+    <section class="section" style="padding-top: 0;" id="video">
+      <div class="container">
+        <p class="eyebrow reveal">Video Pengenalan</p>
+        <h2 class="mt-2 reveal">Jelajahi showroom kami.</h2>
+        <div class="video-wrapper mt-6 reveal">
+          <iframe
+            src="https://www.youtube.com/embed/S2pEevvA_6k"
+            title="Drive Studio showroom preview"
+            style="border: 0;"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+            loading="lazy"
+          ></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section" style="padding-top: 0;" id="contact">
+      <div class="container">
+        <p class="eyebrow reveal">Konsultasi Pemesanan</p>
+        <h2 class="mt-2 reveal">Hubungi tim kami.</h2>
+        <form class="contact-form mt-6 reveal" id="contactForm" novalidate>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="contactName" class="form-label">Nama Lengkap</label>
+              <input type="text" class="input" id="contactName" name="name" placeholder="Nama Lengkap Anda" required />
+              <p class="form-error" id="nameError" hidden>Nama Lengkap harus diisi.</p>
+            </div>
+            <div class="form-group">
+              <label for="contactEmail" class="form-label">Alamat Email</label>
+              <input type="email" class="input" id="contactEmail" name="email" placeholder="email@contoh.com" required />
+              <p class="form-error" id="emailError" hidden>Alamat email tidak valid.</p>
+            </div>
+          </div>
+          <div class="form-group mt-4">
+            <label for="contactPhone" class="form-label">Nomor HP / WhatsApp</label>
+            <input type="tel" class="input" id="contactPhone" name="phone" placeholder="081234567890" required />
+            <p class="form-error" id="phoneError" hidden>Nomor HP/WhatsApp tidak valid.</p>
+          </div>
+          <div class="form-group mt-4">
+            <label for="contactCar" class="form-label">Mobil yang Diminati</label>
+            <select class="select" id="contactCar" name="car" required>
+              <option value="" disabled selected>Pilih mobil yang Anda minati</option>
+              <option value="toyota-innova-zenix">Toyota Innova Zenix Hybrid</option>
+              <option value="honda-brio">Honda Brio</option>
+              <option value="mitsubishi-pajero-sport">Mitsubishi Pajero Sport</option>
+              <option value="byd-atto-3">BYD Atto 3</option>
+            </select>
+            <p class="form-error" id="carError" hidden>Silakan pilih mobil yang diminati.</p>
+          </div>
+          <div class="form-group mt-4">
+            <label for="contactMessage" class="form-label">Pesan</label>
+            <textarea class="input" id="contactMessage" name="message" rows="5" placeholder="Tuliskan pertanyaan atau jadwalkan janji temu/test drive di sini..." required></textarea>
+            <p class="form-error" id="messageError" hidden>Pesan tidak boleh kosong.</p>
+          </div>
+          <button type="submit" class="btn btn-primary mt-5">
+            <i class="bi bi-send"></i> Kirim Pesan
+          </button>
+        </form>
+        <div class="form-success mt-5" id="formSuccess" hidden>
+          <i class="bi bi-check-circle" style="font-size: 2.5rem; color: #4caf50;"></i>
+          <p class="mt-3" style="color: var(--secondary); font-weight: 600;">Pesan Berhasil Dikirim!</p>
+          <p class="text-mid mt-2">Terima kasih telah menghubungi kami. Konsultan produk kami akan segera menghubungi Anda kembali.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="navbar-brand">Drive<span>Studio</span></a>
+          <p class="mt-3">Desain mobil impian Anda — pengalaman konfigurasi 3D interaktif premium untuk pencinta otomotif Indonesia.</p>
+          <div class="social-links mt-4">
+            <a href="#" class="btn-icon" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+            <a href="#" class="btn-icon" aria-label="X (Twitter)"><i class="bi bi-twitter-x"></i></a>
+            <a href="#" class="btn-icon" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Eksplorasi</h4>
+          <nav class="footer-links">
+            <a href="cars.html">Eksplorasi Mobil</a>
+            <a href="compare.html">Bandingkan Mobil</a>
+            <a href="configurator.html">Konfigurator 3D</a>
+          </nav>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Perusahaan</h4>
+          <nav class="footer-links">
+            <a href="about.html">Tentang Kami</a>
+            <a href="index.html#brands">Merek</a>
+            <a href="index.html#news">Berita</a>
+            <a href="about.html#contact">Contact</a>
+          </nav>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Proyek</h4>
+          <nav class="footer-links">
+            <a href="about.html#tech">Teknologi</a>
+            <a href="about.html#roadmap">Alur Pengembangan</a>
+          </nav>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Drive Studio. Proyek Akhir Pemrograman Web.</p>
+        <p>Dibuat dengan HTML5, CSS3, Vanilla JavaScript &amp; Three.js</p>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { initNavbar } from './js/nav.js';
+    import { initTheme } from './js/theme.js';
+    import { initScrollReveal, initCounters, initLoadingScreen } from './js/utils.js';
+
+    initNavbar();
+    initTheme();
+    initScrollReveal();
+    initCounters();
+    initLoadingScreen();
+
+    // --- Contact Form Validation ---
+    const form = document.getElementById('contactForm');
+    if (form) {
+      const fields = [
+        { input: 'contactName', error: 'nameError', validate: (v) => v.trim().length > 0 },
+        { input: 'contactEmail', error: 'emailError', validate: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) },
+        { input: 'contactPhone', error: 'phoneError', validate: (v) => /^[0-9+]{9,15}$/.test(v) },
+        { input: 'contactCar', error: 'carError', validate: (v) => v.length > 0 },
+        { input: 'contactMessage', error: 'messageError', validate: (v) => v.trim().length > 0 },
+      ];
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        let valid = true;
+
+        fields.forEach(({ input, error, validate }) => {
+          const el = document.getElementById(input);
+          const errEl = document.getElementById(error);
+          const ok = validate(el.value);
+          el.classList.toggle('is-invalid', !ok);
+          if (errEl) errEl.hidden = ok;
+          if (!ok) valid = false;
+        });
+
+        if (valid) {
+          form.hidden = true;
+          document.getElementById('formSuccess').hidden = false;
+        }
+      });
+
+      // Clear error on input
+      fields.forEach(({ input, error }) => {
+        const el = document.getElementById(input);
+        const errEl = document.getElementById(error);
+        el.addEventListener('input', () => {
+          el.classList.remove('is-invalid');
+          if (errEl) errEl.hidden = true;
+        });
+      });
+    }
+  </script>
+</body>
+</html>
