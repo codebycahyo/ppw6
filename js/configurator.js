@@ -15,9 +15,9 @@
  *   resetConfigurator()
  */
 
-import * as THREE from '../vendor/three/three.module.js';
-import { OrbitControls } from '../vendor/three/addons/controls/OrbitControls.js';
-import { GLTFLoader } from '../vendor/three/addons/loaders/GLTFLoader.js';
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
 /* ---------- Module-level state ---------- */
 let renderer, scene, camera, controls;
@@ -334,7 +334,7 @@ function buildCarModel(carId = 'toyota-innova-zenix') {
     if (loadingText) loadingText.textContent = 'Memuat model mobil 3D premium...';
   }
 
-  const modelPath = `models/${carId}.glb`;
+  const modelPath = `assets/models/${carId}.glb`;
 
   const loadGLB = (path, isFallback = false) => {
     gltfLoader.load(
@@ -412,7 +412,7 @@ function buildCarModel(carId = 'toyota-innova-zenix') {
       },
       (xhr) => {
         // Dynamic loading log
-        const pct = Math.round((xhr.loaded / (xhr.total || 1451660)) * 100);
+        const pct = Math.round((xhr.loaded / (xhr.total || 11577288)) * 100);
         const loadingText = loadingIndicator?.querySelector('p');
         if (loadingText) {
           loadingText.textContent = `Mengunduh data 3D: ${pct}%...`;
@@ -420,10 +420,10 @@ function buildCarModel(carId = 'toyota-innova-zenix') {
       },
       (error) => {
         if (!isFallback) {
-          console.log(`Model ${path} tidak ditemukan, mencoba models/mobil.glb...`);
-          loadGLB('models/mobil.glb', true);
+          console.log(`Model ${path} tidak ditemukan, mencoba assets/models/model.glb...`);
+          loadGLB('assets/models/model.glb', true);
         } else {
-          console.warn('Gagal memuat models/mobil.glb, menggunakan fallback geometri 3D kustom.', error);
+          console.warn('Gagal memuat assets/models/model.glb, menggunakan fallback geometri 3D kustom.', error);
           if (loadingIndicator) {
             loadingIndicator.classList.add('is-hidden');
           }

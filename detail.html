@@ -15,12 +15,12 @@
     })();
   </script>
 
-  <link rel="stylesheet" href="icons/bootstrap-icons/bootstrap-icons.css" />
-  <link rel="stylesheet" href="css/main.css?v=5" />
-  <link rel="stylesheet" href="css/components.css?v=5" />
-  <link rel="stylesheet" href="css/animations.css?v=5" />
-  <link rel="stylesheet" href="css/pages.css?v=5" />
-  <link rel="stylesheet" href="css/responsive.css?v=5" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="css/main.css?v=9" />
+  <link rel="stylesheet" href="css/components.css?v=9" />
+  <link rel="stylesheet" href="css/animations.css?v=9" />
+  <link rel="stylesheet" href="css/pages.css?v=9" />
+  <link rel="stylesheet" href="css/responsive.css?v=9" />
 </head>
 <body data-page="detail">
 
@@ -241,7 +241,7 @@
         <div class="grid grid-3 mt-6 reveal-stagger">
           <article class="card car-card reveal">
             <div class="car-card-media is-solace">
-              <img src="images/honda_brio.png" alt="Honda Brio" class="car-card-image" />
+              <img src="assets/images/honda_brio.png" alt="Honda Brio" class="car-card-image" />
             </div>
             <div class="card-body">
               <div class="flex justify-between items-center">
@@ -261,7 +261,7 @@
 
           <article class="card car-card reveal">
             <div class="car-card-media is-corsa">
-              <img src="images/mitsubishi_pajero_sport.png" alt="Mitsubishi Pajero Sport" class="car-card-image" />
+              <img src="assets/images/mitsubishi_pajero_sport.png" alt="Mitsubishi Pajero Sport" class="car-card-image" />
             </div>
             <div class="card-body">
               <div class="flex justify-between items-center">
@@ -281,7 +281,7 @@
 
           <article class="card car-card reveal">
             <div class="car-card-media is-meridian">
-              <img src="images/byd_atto_3.png" alt="BYD Atto 3" class="car-card-image" />
+              <img src="assets/images/byd_atto_3.png" alt="BYD Atto 3" class="car-card-image" />
             </div>
             <div class="card-body">
               <div class="flex justify-between items-center">
@@ -558,7 +558,7 @@
     slides.forEach((slide) => {
       slide.className = `slider-slide car-card-media ${data.mediaClass}`;
       const imgName = carId.replace(/-/g, '_');
-      slide.innerHTML = `<img src="images/${imgName}.png" alt="${data.name}" class="car-card-image" style="max-height: 100%; object-fit: contain;" />`;
+      slide.innerHTML = `<img src="assets/images/${imgName}.png" alt="${data.name}" class="car-card-image" style="max-height: 100%; object-fit: contain;" />`;
     });
 
     // Badge

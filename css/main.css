@@ -4,8 +4,7 @@
    Mobile-first: base rules target ~360px; responsive.css layers
    min-width overrides on top of this file.
    ============================================================ */
-
-@import url('../fonts/fonts.css');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
 
 /* ---------- Design Tokens ---------- */
 :root {
